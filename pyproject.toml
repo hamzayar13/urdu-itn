@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urdu-itn"
+version = "0.1.0"
+description = "Inverse text normalization for Urdu: spoken numbers, money, clock times, phone numbers and CNIC to written digits."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["urdu", "nlp", "inverse-text-normalization", "asr", "speech-recognition", "pakistan"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+urdu-itn = "urdu_itn.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
