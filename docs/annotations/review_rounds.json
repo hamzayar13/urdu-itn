@@ -1,0 +1,94 @@
+{
+  "note": "Labels were assigned by Claude (an AI), not by a native-speaker linguist. The exact sampled sentences were not archived, and the corpus licence is unstated, so no transcript text is stored here. Each error is recorded as a pattern, together with the regression test that now guards it. Each fix answered errors from an earlier round, so the rounds are not independent.",
+  "source": "ASLP-lab/UrduSpeech@16dd380cfd9049a3db7f06a98e878086916bf833, subset corpus/US-Std (short + long)",
+  "rounds": [
+    {
+      "name": "round 1: balanced mode, before any fix",
+      "seed": 20261219,
+      "n": 150,
+      "correct": 148,
+      "wrong": 2,
+      "wrong_patterns": [
+        {
+          "pattern": "'<digits> لاکھ روپے' became '<digits> 100000 روپے' (the scale word was converted next to digits already in the text)",
+          "fixed": true,
+          "guard": "tests: digit-glue case"
+        }
+      ],
+      "inconsistent": "4 ranges had one half converted and the other half left as a word, for example 'آٹھ سے دس منٹ'; fixed by the range rule"
+    },
+    {
+      "name": "round 2: balanced mode, after the round-1 fixes",
+      "seed": 777,
+      "n": 100,
+      "correct": 95,
+      "wrong": 4,
+      "unclear": 1,
+      "wrong_patterns": [
+        {
+          "pattern": "'اسی' ('that very') before a time-span word, e.g. 'اسی دن' → '80 دن'",
+          "fixed": true,
+          "guard": "test_found_on_real_transcripts_homograph_before_time_span"
+        },
+        {
+          "pattern": "'بہتر' ('better') before a time-span word, e.g. 'بہتر سال' → '72 سال'",
+          "fixed": true,
+          "guard": "same test"
+        },
+        {
+          "pattern": "'اسی ارب' followed by a separate small number that belongs to a time span: merged into one number",
+          "fixed": true,
+          "guard": "scale-tail split tests"
+        }
+      ],
+      "note_on_counts": "the four wrong items fell into the patterns listed; I did not record the per-item split. The rule that 'اسی'/'بہتر' followed by 'نمبر' stay as words was added in the same round (test: 'اسی نمبر پر')"
+    },
+    {
+      "name": "round 3: balanced mode, after the round-2 fixes",
+      "seed": 31337,
+      "n": 100,
+      "correct": 99,
+      "wrong": 1,
+      "wrong_patterns": [
+        {
+          "pattern": "Punjabi spelling 'ساڈھے' (plus one half) missing from the lexicon: 'ساڈھے سات سو' gave 700, should be 750",
+          "fixed": true,
+          "guard": "tests: ساڈھے variant"
+        }
+      ],
+      "not_resampled_after_fix": true
+    },
+    {
+      "name": "broad mode: conversions that balanced mode does not make, before the last fixes",
+      "seed": 99,
+      "n": 100,
+      "correct": 95,
+      "wrong": 5,
+      "unclear": 5,
+      "wrong_patterns": [
+        {
+          "pattern": "'دس' in a non-numeric sense (4 items). The regression test covers Punjabi 'tell' and English 'this' written in Urdu script; I did not record which item was which",
+          "fixed": true,
+          "guard": "test_found_on_real_transcripts_code_switching_homographs"
+        },
+        {
+          "pattern": "'بیس' in 'بیس البیس' ('base') (1 item)",
+          "fixed": true,
+          "guard": "same test"
+        }
+      ],
+      "inconsistent": "'ڈھائی تین سیکنڈ' (approximation) was converted as 'ڈھائی 3'; fixed, guarded by the same test",
+      "not_resampled_after_fix": true
+    },
+    {
+      "name": "conversions made only by the unsafe 'all' mode",
+      "seed": 4242,
+      "n": 100,
+      "ordinary_word_or_name": 59,
+      "genuine_number": 15,
+      "approximate_pair_or_idiom": 10,
+      "ambiguous": 16,
+      "note": "the counts are approximate tallies of the categories (about 59 / 15 / 10 / 16) and sum to 100"
+    }
+  ]
+}

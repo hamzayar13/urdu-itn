@@ -1,0 +1,116 @@
+{
+  "source": "ASLP-lab/UrduSpeech@16dd380cfd9049a3db7f06a98e878086916bf833",
+  "subset": "corpus/US-Std (short + long)",
+  "files": 21,
+  "utterances": 32588,
+  "tokens": 607704,
+  "utterances_with_ascii_digits": 192,
+  "modes": {
+    "strict": {
+      "utterances_changed": 470,
+      "changes": 700,
+      "by_rule": {
+        "clock": 90,
+        "number": 610
+      }
+    },
+    "balanced": {
+      "utterances_changed": 957,
+      "changes": 1382,
+      "by_rule": {
+        "clock": 90,
+        "number": 1292
+      }
+    },
+    "broad": {
+      "utterances_changed": 1296,
+      "changes": 2026,
+      "by_rule": {
+        "clock": 90,
+        "number": 1936
+      }
+    },
+    "all": {
+      "utterances_changed": 5450,
+      "changes": 9105,
+      "by_rule": {
+        "number": 9010,
+        "clock": 95
+      }
+    }
+  },
+  "homographs": {
+    "ایک": {
+      "occurrences": 4352,
+      "balanced": 47,
+      "broad": 47,
+      "all": 4265
+    },
+    "دو": {
+      "occurrences": 1337,
+      "balanced": 129,
+      "broad": 137,
+      "all": 1234
+    },
+    "سو": {
+      "occurrences": 544,
+      "balanced": 35,
+      "broad": 35,
+      "all": 266
+    },
+    "اسی": {
+      "occurrences": 587,
+      "balanced": 2,
+      "broad": 2,
+      "all": 574
+    },
+    "بہتر": {
+      "occurrences": 145,
+      "balanced": 0,
+      "broad": 0,
+      "all": 145
+    },
+    "نو": {
+      "occurrences": 133,
+      "balanced": 20,
+      "broad": 20,
+      "all": 110
+    },
+    "چون": {
+      "occurrences": 3,
+      "balanced": 3,
+      "broad": 3,
+      "all": 3
+    },
+    "سوا": {
+      "occurrences": 65,
+      "balanced": 0,
+      "broad": 0,
+      "all": 0
+    },
+    "نواسی": {
+      "occurrences": 3,
+      "balanced": 0,
+      "broad": 0,
+      "all": 2
+    },
+    "انیس": {
+      "occurrences": 26,
+      "balanced": 0,
+      "broad": 0,
+      "all": 17
+    },
+    "دس": {
+      "occurrences": 167,
+      "balanced": 55,
+      "broad": 55,
+      "all": 135
+    },
+    "بیس": {
+      "occurrences": 100,
+      "balanced": 19,
+      "broad": 22,
+      "all": 89
+    }
+  }
+}
